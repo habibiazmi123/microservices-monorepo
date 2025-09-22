@@ -1,0 +1,26 @@
+apiVersion: skaffold/v4beta3
+kind: Config
+manifests:
+  rawYaml:
+    - ./docker/k8s/*
+build:
+  tagPolicy:
+    sha256: {}
+  local:
+    push: false
+  artifacts:
+    - image: user-service
+      context: .
+      docker:
+        dockerfile: docker/user-service.dockerfile
+      # only working with interpreter language like nodejs, python
+      sync:
+        manual:
+          - src: "src/**/*.ts"
+            dest: .
+    - image: order-service
+      context: .
+      docker:
+        dockerfile: docker/order-service.dockerfile
+      
+    
